@@ -1,25 +1,53 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Display from "./Component/Display";
+import Button from "./Component/Button";
+import "./App.css";
 
-function App() {
+const App = () => {
+  const [input, setInput] = useState("");
+
+  const handleClick = (value) => {
+    if (value === "=") {
+      try {
+        setInput(eval(input).toString()); //Evaluate the expression
+      } catch {
+        setInput("ERROR");
+      }
+    } else if (value === "C") {
+      setInput(""); // Clear Input
+    } else {
+      setInput(input + value); // Append Value
+    }
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="calculator">
+      <Display value={input} />
+      <div className="buttons">
+        {[
+          "7",
+          "8",
+          "9",
+          "/",
+          "4",
+          "5",
+          "6",
+          "*",
+          "1",
+          "2",
+          "3",
+          "-",
+          "0",
+          ".",
+          "=",
+          "+"
+        ].map((btn) => (
+          <Button key={btn} value={btn} onClick={handleClick} />
+        ))}
+        <Button value="C" onClick={handleClick} />
+      </div>
     </div>
   );
-}
+};
 
 export default App;
